@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Surah - eQuran</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"></script>
+
+  <style>
+    body {
+      background-color: #f7fafc;
+      font-family: "Poppins", sans-serif;
+    }
+    .navbar {
+      background-color:cornflowerblue;
+    }
+    .navbar-brand {
+      color: #fff !important;
+      font-weight: bold;
+    }
+    .card {
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+    footer {
+      background-color:cornflowerblue;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">📖 eQuran App</a>
+    </div>
+  </nav>
+
+  <div class="text-center my-4">
+    <h2 class="fw-bold text-primary">Daftar Surah Al-Qur'an</h2>
+    <p class="text-muted">Klik salah satu surah untuk melihat ayat-ayatnya.</p>
+  </div>
+
+  <div class="container">
+    <div class="row" id="surahContainer"></div>
+  </div>
+
+  <footer>
+    <p>© 2025 eQuran | Made with by Risya<3 </p>
+  </footer>
+
+  <script>
+    $.ajax({
+      type: "GET",
+      url: "https://equran.id/api/v2/surat",
+      success: function (response) {
+        let quranLength = response.data.length;
+
+        for (let i = 0; i < quranLength; i++) {
+          let surat = response.data[i];
+
+          $("#surahContainer").append(`
+            <div class="col-md-4 mb-4">
+              <div class="card shadow-sm h-100">
+                <div class="card-body">
+                  <h5 class="card-title">${surat.namaLatin} (${surat.nama})</h5>
+                  <p class="card-text mb-1">Surat ke: ${surat.nomor}</p>
+                  <p class="card-text text-muted">Jumlah Ayat: ${surat.jumlahAyat}</p>
+                  <button class="btn btn-primary btn-sm lihat-detail" data-id="${surat.nomor}">Lihat Detail</button>
+                </div>
+              </div>
+            </div>
+          `);
+        }
+
+        $(".lihat-detail").click(function () {
+          let id = $(this).data("id");
+          window.location.href = `detail.html?id=${id}`;
+        });
+      },
+      error: function () {
+        $(".container").html("<p class='text-danger text-center'>Gagal memuat data. Coba lagi nanti.</p>");
+      }
+    });
+  </script>
+</body>
+</html>
